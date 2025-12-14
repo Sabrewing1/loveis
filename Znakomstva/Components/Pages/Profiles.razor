@@ -1,0 +1,133 @@
+﻿@page "/profiles"
+@attribute [Authorize]
+
+<div class="container mt-4">
+    <h2>Поиск анкет</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Фильтры</h5>
+
+                    <div class="mb-3">
+                        <label>Возраст</label>
+                        <div class="row">
+                            <div class="col">
+                                <input type="number" class="form-control" placeholder="От" value="18" />
+                            </div>
+                            <div class="col">
+                                <input type="number" class="form-control" placeholder="До" value="40" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Город</label>
+                        <input type="text" class="form-control" placeholder="Любой" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Пол</label>
+                        <select class="form-control">
+                            <option>Любой</option>
+                            <option>Мужской</option>
+                            <option>Женский</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Интересы</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox">
+                            <label class="form-check-label">Кино</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox">
+                            <label class="form-check-label">Музыка</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox">
+                            <label class="form-check-label">Спорт</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox">
+                            <label class="form-check-label">Путешествия</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100">Применить фильтры</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="row">
+                <!-- Пример профилей -->
+                <div class="col-md-4 mb-4">
+                    <div class="card profile-card">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">Анна, 25</h5>
+                            <p class="card-text">Москва</p>
+                            <p>Люблю искусство и путешествия</p>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">Искусство</span>
+                                <span class="badge bg-light text-dark">Путешествия</span>
+                            </div>
+                            <button class="btn btn-primary w-100">Написать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card profile-card">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">Алексей, 30</h5>
+                            <p class="card-text">Санкт-Петербург</p>
+                            <p>Программист, люблю горы</p>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">IT</span>
+                                <span class="badge bg-light text-dark">Горы</span>
+                            </div>
+                            <button class="btn btn-primary w-100">Написать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card profile-card">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">Мария, 28</h5>
+                            <p class="card-text">Казань</p>
+                            <p>Ищу серьезные отношения</p>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">Кино</span>
+                                <span class="badge bg-light text-dark">Книги</span>
+                            </div>
+                            <button class="btn btn-primary w-100">Написать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Добавь еще профилей по аналогии -->
+            </div>
+
+            <nav aria-label="Навигация по страницам">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#">Назад</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Вперед</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

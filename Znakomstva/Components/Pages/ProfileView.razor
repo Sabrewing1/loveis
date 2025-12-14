@@ -1,0 +1,80 @@
+﻿@page "/myprofile"
+@attribute [Authorize]
+
+<div class="container mt-4">
+    <h2>Мой профиль</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <img src="https://randomuser.me/api/portraits/men/10.jpg"
+                         class="rounded-circle" width="150" height="150" alt="Фото профиля">
+                    <h4 class="mt-3">Иван Иванов</h4>
+                    <p class="text-muted">Москва, 28 лет</p>
+                    <button class="btn btn-primary">Изменить фото</button>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5>Статистика</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Просмотров профиля: 124</li>
+                        <li class="list-group-item">Лайков: 23</li>
+                        <li class="list-group-item">Сообщений: 15</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Обо мне</h5>
+                    <textarea class="form-control" rows="4">Привет! Меня зовут Иван. Люблю активный отдых, путешествия и хорошее кино. Ищу интересного собеседника для серьезных отношений.</textarea>
+
+                    <h5 class="mt-4">Интересы</h5>
+                    <div class="mb-3">
+                        <span class="badge bg-primary me-1">Кино</span>
+                        <span class="badge bg-primary me-1">Путешествия</span>
+                        <span class="badge bg-primary me-1">Спорт</span>
+                        <span class="badge bg-primary me-1">Музыка</span>
+                        <button class="btn btn-sm btn-outline-primary">+ Добавить</button>
+                    </div>
+
+                    <h5>Кого ищу</h5>
+                    <select class="form-control">
+                        <option>Дружба</option>
+                        <option>Серьезные отношения</option>
+                        <option selected>Общение</option>
+                        <option>Совместные интересы</option>
+                    </select>
+
+                    <div class="mt-4">
+                        <button class="btn btn-success">Сохранить изменения</button>
+                        <button class="btn btn-outline-secondary">Смотреть как другие видят мой профиль</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5>Настройки приватности</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Показывать профиль в поиске</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" checked>
+                        <label class="form-check-label">Разрешить получать сообщения</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox">
+                        <label class="form-check-label">Скрыть возраст</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

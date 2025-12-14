@@ -1,0 +1,110 @@
+﻿@page "/register"
+@using Znakomstva.Data
+@using Znakomstva.Data.Models
+@using Microsoft.AspNetCore.Identity
+@using System.ComponentModel.DataAnnotations
+
+@inject UserManager<ApplicationUser> UserManager
+@inject IProfileService ProfileService
+@inject NavigationManager Nav
+
+<h3>Регистрация</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+<EditForm Model="model" OnValidSubmit="HandleRegister">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <InputText class="form-control" @bind-Value="model.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Пароль</label>
+        <InputText class="form-control" type="password" @bind-Value="model.Password" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Имя</label>
+        <InputText class="form-control" @bind-Value="model.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Возраст</label>
+        <InputNumber class="form-control" @bind-Value="model.Age" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Город</label>
+        <InputText class="form-control" @bind-Value="model.City" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">О себе</label>
+        <InputTextArea class="form-control" @bind-Value="model.Bio" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+</EditForm>
+
+@code {
+    private RegisterModel model = new();
+    private string? ErrorMessage;
+
+    private async Task HandleRegister()
+    {
+        // создаём пользователя Identity
+        var user = new ApplicationUser
+            {
+                UserName = model.Email,
+                Email = model.Email
+            };
+
+        var result = await UserManager.CreateAsync(user, model.Password);
+
+        if (!result.Succeeded)
+        {
+            ErrorMessage = string.Join("; ", result.Errors.Select(e => e.Description));
+            return;
+        }
+
+        // создаём профиль
+        var profile = new UserProfile
+            {
+                UserId = user.Id,
+                Name = model.Name,
+                Age = model.Age,
+                City = model.City,
+                Bio = model.Bio
+            };
+
+        await ProfileService.CreateProfileAsync(profile);
+
+        // после регистрации отправляем, например, на список анкет
+        Nav.NavigateTo("/profiles");
+    }
+
+    public class RegisterModel
+    {
+        [Required, EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        [Required, MinLength(6)]
+        public string Password { get; set; } = string.Empty;
+
+        [Required]
+        public string Name { get; set; } = string.Empty;
+
+        [Range(18, 100)]
+        public int Age { get; set; } = 18;
+
+        public string City { get; set; } = string.Empty;
+        public string Bio { get; set; } = string.Empty;
+    }
+}
+

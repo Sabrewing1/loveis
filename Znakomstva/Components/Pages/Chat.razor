@@ -1,0 +1,15 @@
+﻿@page "/chat"
+
+<AuthorizeView>
+    <Authorized>
+        <h3>Чат</h3>
+        <p>Здесь будет чат. Сначала нужно зарегистрироваться и создать профиль.</p>
+    </Authorized>
+    <NotAuthorized>
+        <p>Пожалуйста, войдите в систему, чтобы использовать чат.</p>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    // Пока простой код без ошибок
+}
